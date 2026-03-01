@@ -135,20 +135,20 @@
 
 #     try:
 #         ensure_directories()
-#         logger.info("✅ Directories initialized")
+#         logger.info("Directories initialized")
 
 #         logger.info("Loading models...")
 #         await asyncio.to_thread(model_manager.load_models)
-#         logger.info("✅ Models loaded successfully")
+#         logger.info("Models loaded successfully")
 
 #         logger.info("=" * 70)
-#         logger.info(f"🚀 Service ready on http://{settings.API_HOST}:{settings.API_PORT}")
-#         logger.info(f"📚 API docs: http://{settings.API_HOST}:{settings.API_PORT}/docs")
-#         logger.info(f"🎨 Available expressions: {', '.join(AVAILABLE_EXPRESSIONS)}")
+#         logger.info(f"Service ready on http://{settings.API_HOST}:{settings.API_PORT}")
+#         logger.info(f"API docs: http://{settings.API_HOST}:{settings.API_PORT}/docs")
+#         logger.info(f"Available expressions: {', '.join(AVAILABLE_EXPRESSIONS)}")
 #         logger.info("=" * 70)
 
 #     except Exception as e:
-#         logger.error(f"❌ Startup failed: {e}")
+#         logger.error(f" Startup failed: {e}")
 #         raise
 
 
@@ -383,20 +383,20 @@ async def lifespan(app: FastAPI):
 
     try:
         ensure_directories()
-        logger.info("✅ Directories initialized")
+        logger.info("Directories initialized")
 
         logger.info("Loading models...")
         model_manager.load_models()
-        logger.info("✅ Models loaded successfully")
+        logger.info("Models loaded successfully")
 
         logger.info("=" * 70)
-        logger.info(f"🚀 Service ready on http://{settings.API_HOST}:{settings.API_PORT}")
-        logger.info(f"📚 API docs: http://{settings.API_HOST}:{settings.API_PORT}/docs")
-        logger.info(f"🎨 Available expressions: {', '.join(AVAILABLE_EXPRESSIONS)}")
+        logger.info(f"Service ready on http://{settings.API_HOST}:{settings.API_PORT}")
+        logger.info(f"API docs: http://{settings.API_HOST}:{settings.API_PORT}/docs")
+        logger.info(f"Available expressions: {', '.join(AVAILABLE_EXPRESSIONS)}")
         logger.info("=" * 70)
 
     except Exception as e:
-        logger.error(f"❌ Startup failed: {e}")
+        logger.error(f"Startup failed: {e}")
         raise
 
     yield  # App runs here
@@ -404,7 +404,7 @@ async def lifespan(app: FastAPI):
     # SHUTDOWN
     logger.info("Shutting down service...")
     model_manager.cleanup()
-    logger.info("✅ Cleanup complete")
+    logger.info("Cleanup complete")
 
 
 # ========================
@@ -472,7 +472,7 @@ async def generate_stickers(request: StickerRequest):
             expressions=request.expressions
         )
 
-        logger.info(f"✅ Request completed in {result['processing_time']}s")
+        logger.info(f" Request completed in {result['processing_time']}s")
         return result
 
     except HTTPException:

@@ -32,10 +32,10 @@ def download_lora() -> str:
         logger.info(f"File: {settings.LORA_FILENAME}")
         logger.info(f"Destination: {lora_dir}")
 
-        # ✅ Skip if already exists and looks valid
+        # Skip if already exists and looks valid
         if lora_path.exists() and lora_path.stat().st_size > 10_000_000:
-            logger.info("✅ LoRA already present — skipping download")
-            logger.info(f"📁 Location: {lora_path}")
+            logger.info("LoRA already present — skipping download")
+            logger.info(f"Location: {lora_path}")
             return str(lora_path)
 
         logger.info("")
@@ -49,19 +49,19 @@ def download_lora() -> str:
             token=getattr(settings, "HUGGINGFACE_TOKEN", None),
         )
 
-        # ✅ Post-download validation
+        #  Post-download validation
         if not Path(downloaded_path).exists():
             raise RuntimeError("Downloaded file not found")
 
         logger.info("=" * 60)
-        logger.info("✅ LoRA model downloaded successfully!")
-        logger.info(f"📁 Location: {downloaded_path}")
+        logger.info("LoRA model downloaded successfully!")
+        logger.info(f"Location: {downloaded_path}")
         logger.info("=" * 60)
 
         return downloaded_path
 
     except Exception as e:
-        logger.error(f"❌ Failed to download LoRA: {e}")
+        logger.error(f"Failed to download LoRA: {e}")
         logger.error("Troubleshooting:")
         logger.error("1. Check internet connection")
         logger.error("2. Verify Hugging Face access")

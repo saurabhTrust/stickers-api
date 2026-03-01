@@ -40,6 +40,15 @@ echo ""
 # Python check
 
 # ------------------------------------------------------------------
+# ------------------------------------------------------------------
+# Ensure Python3 exists
+# ------------------------------------------------------------------
+
+if ! command -v python3 &> /dev/null; then
+  echo "📦 Installing Python3..."
+  apt update
+  apt install -y python3 python3-pip python3-venv
+fi
 
 echo "🐍 Python version:"
 python3 --version
@@ -92,8 +101,7 @@ pip install --upgrade pip wheel setuptools
 
 echo "🔥 Installing PyTorch 2.2.1 (CUDA 12.1 wheels)..."
 echo "   This may take 5-10 minutes..."
-pip install torch==2.2.1 torchvision==0.17.1 torchaudio==2.2.1 
---index-url https://download.pytorch.org/whl/cu121
+pip install torch==2.2.1 torchvision==0.17.1 torchaudio==2.2.1 --index-url https://download.pytorch.org/whl/cu121
 
 # ------------------------------------------------------------------
 

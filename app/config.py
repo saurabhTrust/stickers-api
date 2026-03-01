@@ -21,6 +21,8 @@ class Settings(BaseSettings):
     # Optional security
     API_KEY: str | None = None
 
+    FORCE_DEVICE: str = "auto"
+
     # CORS (comma-separated)
     CORS_ORIGINS: str = "http://localhost:3000"
 
@@ -41,7 +43,7 @@ class Settings(BaseSettings):
     SDXL_MODEL_ID: str = "stabilityai/stable-diffusion-xl-base-1.0"
     LORA_MODEL_ID: str = "artificialguybr/3DRedmond-V1"
     LORA_FILENAME: str = "3DRedmond-3DRenderStyle-3DRenderAF.safetensors"
-    LORA_SCALE: float = 0.65
+    LORA_SCALE: float = 0.9
 
     MODEL_CACHE_DIR: str = "./model_cache"
     LORA_DIR: str = "./models/lora"
@@ -276,69 +278,69 @@ settings = Settings()
 EXPRESSION_PROMPTS: Dict[str, Dict[str, str]] = {
     "happy": {
         "positive": (
-            "ghibli style, studio ghibli, smiling happy face, joyful cheerful expression, "
+            "3DRenderAF, smiling happy face, joyful cheerful expression, "
             "bright eyes, warm genuine smile, positive emotion, delighted, "
-            "anime style, hand-painted aesthetic, soft colors, dreamy atmosphere, "
-            "detailed facial features, high quality, consistent style"
+            "3D cartoon character style, detailed facial features, high quality, "
+            "consistent style"
         ),
         "negative": (
             "sad, angry, crying, upset, neutral, serious, frowning, "
-            "realistic photo, 3d render, CGI, western cartoon, "
-            "blurry, low quality, distorted, deformed, ugly, bad anatomy"
-        ),
+            "blurry, low quality, distorted, deformed, ugly, bad anatomy, "
+            "inconsistent style"
+        )
     },
     "sad": {
         "positive": (
-            "ghibli style, studio ghibli, sad melancholic face, downcast eyes, slight frown, "
+            "3DRenderAF, sad melancholic face, downcast eyes, slight frown, "
             "unhappy expression, gloomy disappointed mood, dejected, "
-            "anime style, hand-painted aesthetic, muted colors, emotional atmosphere, "
-            "detailed facial features, high quality, consistent style"
+            "3D cartoon character style, detailed facial features, high quality, "
+            "consistent style"
         ),
         "negative": (
             "happy, smiling, laughing, excited, joyful, cheerful, "
-            "realistic photo, 3d render, CGI, western cartoon, "
-            "blurry, low quality, distorted, deformed, ugly, bad anatomy"
-        ),
+            "blurry, low quality, distorted, deformed, ugly, bad anatomy, "
+            "inconsistent style"
+        )
     },
     "excited": {
         "positive": (
-            "ghibli style, studio ghibli, excited energetic face, wide bright eyes, "
-            "big enthusiastic smile, surprised-happy expression, energetic animated, "
-            "anime style, hand-painted aesthetic, vibrant colors, dynamic atmosphere, "
-            "detailed facial features, high quality, consistent style"
+            "3DRenderAF, excited energetic face, wide bright eyes, big enthusiastic smile, "
+            "surprised-happy expression, energetic animated, thrilled amazed, "
+            "3D cartoon character style, detailed facial features, high quality, "
+            "consistent style"
         ),
         "negative": (
             "sad, tired, bored, sleepy, neutral, calm, depressed, "
-            "realistic photo, 3d render, CGI, western cartoon, "
-            "blurry, low quality, distorted, deformed, ugly, bad anatomy"
-        ),
+            "blurry, low quality, distorted, deformed, ugly, bad anatomy, "
+            "inconsistent style"
+        )
     },
     "angry": {
         "positive": (
-            "ghibli style, studio ghibli, angry fierce face, furrowed brows, intense eyes, "
+            "3DRenderAF, angry fierce face, furrowed brows, intense eyes, "
             "mad frustrated expression, aggressive emotion, stern annoyed, "
-            "anime style, hand-painted aesthetic, intense colors, dramatic atmosphere, "
-            "detailed facial features, high quality, consistent style"
+            "3D cartoon character style, detailed facial features, high quality, "
+            "consistent style"
         ),
         "negative": (
             "happy, calm, peaceful, smiling, relaxed, content, "
-            "realistic photo, 3d render, CGI, western cartoon, "
-            "blurry, low quality, distorted, deformed, ugly, bad anatomy"
-        ),
+            "blurry, low quality, distorted, deformed, ugly, bad anatomy, "
+            "inconsistent style"
+        )
     },
     "crying": {
         "positive": (
-            "ghibli style, studio ghibli, crying emotional face, tears streaming, "
-            "sad teary eyes, upset sobbing expression, watery eyes, emotional distress, "
-            "anime style, hand-painted aesthetic, gentle blue tones, touching atmosphere, "
-            "detailed facial features, high quality, consistent style"
+            "3DRenderAF, crying emotional face, tears streaming, sad teary eyes, "
+            "upset sobbing expression, watery eyes, emotional distress, heartbroken, "
+            "3D cartoon character style, detailed facial features, high quality, "
+            "consistent style"
         ),
         "negative": (
             "happy, laughing, smiling, joyful, cheerful, excited, "
-            "realistic photo, 3d render, CGI, western cartoon, "
-            "blurry, low quality, distorted, deformed, ugly, bad anatomy"
-        ),
-    },
+            "blurry, low quality, distorted, deformed, ugly, bad anatomy, "
+            "inconsistent style"
+        )
+    }
 }
 
 AVAILABLE_EXPRESSIONS: List[str] = list(EXPRESSION_PROMPTS.keys())
